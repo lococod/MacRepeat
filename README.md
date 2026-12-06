@@ -1,6 +1,6 @@
 # MacRepeat
 
-MacRepeat is a small macOS menu bar app (the built app is named **Hold Auto Repeater**) that repeats whatever you're holding down: **mouse buttons** (auto-click) and **keyboard keys you choose**. Hold the button or key, and it repeats at that item's own speed. Release, and it stops.
+MacRepeat is a small macOS menu bar app that repeats whatever you're holding down: **mouse buttons** (auto-click) and **keyboard keys you choose**. Hold the button or key, and it repeats at that item's own speed. Release, and it stops.
 
 It's a single Swift/AppKit source file with no dependencies and no Xcode project. It builds with Apple's free Command Line Tools.
 
@@ -23,7 +23,7 @@ It's a single Swift/AppKit source file with no dependencies and no Xcode project
 ```bash
 chmod +x build.sh
 ./build.sh
-open HoldAutoRepeater.app
+open MacRepeat.app
 ```
 
 `build.sh` compiles `main.swift` for your architecture (Apple silicon or Intel), writes the `Info.plist`, and ad-hoc signs the bundle so macOS has a stable identity for the permission entries.
@@ -77,8 +77,8 @@ Tick the buttons you want to repeat and set each one's speed. By default only th
 - **Nothing happens when I hold a key or button.** Check the status text in the window for missing permissions, and make sure the master switch, the section checkbox (Keys or Mouse) and the item's own checkbox are all on.
 - **Permissions stopped working after a rebuild.** Ad-hoc signing gives each build a new identity, so macOS can treat it as a different app. Remove the app from the Accessibility and Input Monitoring lists, add it again, and relaunch. You can also reset the entries from the terminal:
   ```bash
-  tccutil reset Accessibility com.local.holdautorepeater
-  tccutil reset ListenEvent com.local.holdautorepeater
+  tccutil reset Accessibility com.local.macrepeat
+  tccutil reset ListenEvent com.local.macrepeat
   ```
 - **Keys double up or repeat at the wrong speed.** The app is probably in listen-only mode. Grant Accessibility and relaunch.
 - **F8 doesn't toggle.** Hold `fn` as well, or use `⌃⌥A`.
@@ -88,7 +88,9 @@ Tick the buttons you want to repeat and set each one's speed. By default only th
 ```
 .
 ├── main.swift   # the whole app (event tap, repeat thread, AppKit UI)
-├── build.sh     # compiles main.swift and assembles HoldAutoRepeater.app
+├── build.sh     # compiles main.swift and assembles MacRepeat.app
+├── icon.png     # 1024×1024 app icon (build.sh turns it into AppIcon.icns)
+├── icon.svg     # editable source for the icon
 └── README.md
 ```
 
