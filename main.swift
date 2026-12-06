@@ -9,7 +9,7 @@
 //
 // Needs two macOS permissions (System Settings > Privacy & Security):
 //   - Accessibility     -> to send clicks/keys (and to block macOS's own key auto-repeat)
-//   - Input Monitoring  -> to see which button/key you're holding (and the hotkey)
+//   - Input Monitoring  -> to see which button/key you're holding (and the hotkey) 
 
 import Cocoa
 import ApplicationServices
