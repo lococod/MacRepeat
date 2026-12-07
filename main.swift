@@ -1,4 +1,4 @@
-// Hold Auto Repeater - macOS version (Swift / AppKit, single file)
+// MacRepeat - macOS version (Swift / AppKit, single file)
 //
 // Hold a mouse button OR a keyboard key and it repeats at that item's own speed.
 //   - Mouse: Left, Right, Middle, Back (Mouse 4), Forward (Mouse 5), each with its own enable box + speed.
@@ -425,7 +425,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: W, height: H),
                          styleMask: [.titled, .closable, .miniaturizable],
                          backing: .buffered, defer: false)
-        w.title = "Hold Auto Repeater"
+        w.title = "MacRepeat"
         w.isReleasedWhenClosed = false
         w.level = .floating            // stays on top
         w.delegate = self
@@ -764,7 +764,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         statusLabel.textColor = on ? NSColor.systemGreen : NSColor.systemRed
         menuMasterItem?.state = on ? .on : .off
         statusItem?.button?.image = on ? iconOn : iconOff
-        statusItem?.button?.toolTip = "Hold Auto Repeater - " + (on ? "ACTIVE" : "PAUSED")
+        statusItem?.button?.toolTip = "MacRepeat - " + (on ? "ACTIVE" : "PAUSED")
     }
 
     func toggleMaster() {
@@ -849,7 +849,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let appItem = NSMenuItem()
         mainMenu.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(NSMenuItem(title: "Quit Hold Auto Repeater",
+        appMenu.addItem(NSMenuItem(title: "Quit MacRepeat",
                                    action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         appItem.submenu = appMenu
         NSApp.mainMenu = mainMenu
